@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyramids Puzzle Game</title>
+    <link rel="stylesheet" href="Game.Css">
+</head>
+<body>
+    <div id="AsideBar">
+        <aside id="Aside">
+            <span style="cursor: pointer;"><a href="https://forms.gle/kdz9W1t7CtHZHzqy6">Feedback Form</a></span><br>
+            <span>
+                <b>Sources:</b><br>
+                <label>Perplexity Ai</label><br>
+                <label>Co-Pilot Ai</label><br>
+                <label>W3 Schools</label><br>
+                <label>Canva</label><br>
+            </span>
+        </aside>
+    </div>
+    <button onclick="AsideBarOpenClose()">&#9776;</button><br>
+    <div class="Select">
+        <select id="SelectLanguage">
+            <option value="English">English</option>
+            <option value="Arabic">Arabic</option>
+        </select>
+    </div>
+    <div class="Main">
+        <div class="Images">
+            <img src="PyramidsMain.png">
+        </div>
+        <div class="Symbol">
+            <label id="HieroglyphicSymbol">𓆑 𓇋 𓐍 𓂋 𓊃 𓎛 𓇋 𓂋 𓅱 𓊃</label><br>
+            <label id="Word"></label>
+        </div>
+            <div id="Question">
+                Question
+            </div>
+            <div class="Answers">
+                <button id="AnswerOne" onclick="Main(),Sound()"></button>
+                <button id="AnswerTwo" onclick="Main()"></button>
+                <button id="AnswerThree" onclick="Main()"></button>
+                <button id="AnswerFour" onclick="Main()"></button>
+            </div>
+        </div>
+        <audio src="Win.wav" id="WinSound"></audio>
+        <script src="Game.Js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pyramids Puzzle Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(177, 109, 26);
+            padding-top: 60px;
+            text-align: center;
+        }
+        aside {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 40px;
+            width: 250px;
+            height: 100vh;
+            background: rgb(139,91,33);
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 12px 0 24px 0 rgba(139, 91, 33, 0.658);
+            margin-left: -250px;
+            border-top-right-radius: 16px;
+            border-bottom-right-radius: 16px;
+            transition: margin-left 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1000;
+            color: #fff;
+            overflow-y: auto;
+        }
+        aside.open {
+            margin-left: 0;
+        }
+        aside ul {
+            margin-top: 20px;
+            list-style: none;
+            width: 100%;
+            padding: 0 20px;
+        }
+        aside ul li {
+            color: white;
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+        aside li a {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: block;
+        }
+        aside li a:hover, aside li a:focus {
+            color: #e9ba54;
+            text-decoration: underline;
+        }
+        .sources-list {
+            margin-top: 20px;
+            padding: 0 20px;
+            width: 100%;
+        }
+        .sources-list b {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .sources-list label {
+            display: block;
+            margin: 5px 0;
+            color: white;
+        }
+        body > button {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 10px 15px;
+            z-index: 1001;
+            color: white;
+            background-color: rgb(139, 84, 33);
+            border: 2px solid white;
+            border-radius: 10px;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+        body > button:hover {
+            background-color: rgb(177, 109, 26);
+        }
+        .header {
+            background: linear-gradient(90deg,rgb(177, 109, 26),  rgb(255, 255, 255) 50%,rgb(177, 109, 26));
+            color: rgb(177, 109, 26);
+            padding: 40px 0 20px 0;
+            text-align: center;
+            width: 80vw;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 3px;
+            border-bottom: 2px solid #fff;
+        }
+        main {
+            background: rgb(255, 255, 255);
+            color: rgba(177, 109, 26, 0.747);
+            padding: 40px;
+            text-align: center;
+            width: 80vw;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 2px 3px 2px 5px  #352901a4;
+            border: 2px solid #4d3b038a;
+        }
+        h3{
+            margin: 6px;
+            color: rgba(177, 109, 26, 0.747);
+            border-right: 5px solid rgba(100, 60, 8, 0.863);
+            padding-right: 10px;
+        }
+        .Title{
+            width: 100%;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .Game-Main{
+            background: rgb(255, 255, 255);
+            color: rgba(177, 109, 26, 0.747);
+            padding: 40px;
+            text-align: center;
+            width: 80vw;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 2px 3px 2px 5px  #352901a4;
+            border: 2px solid #4d3b038a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .Game-Features {
+            display: flex;
+            flex-direction: wrap;
+            gap: 16px;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .Game-Features > .Game-Feature {
+            background-color: rgb(143, 85, 13);
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 12px;
+            box-shadow: 2px 4px 16px rgba(59, 36, 1, 0.22);
+            font-size: 1rem;
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+        .Game-Features > .Game-Feature:hover {
+            background-color: rgb(177, 109, 26);
+            box-shadow: 4px 8px 24px rgba(59, 36, 1, 0.22);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .image-container {
+            margin: 20px 0;
+            text-align: center;
+            width: 100%;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .image-container h2 {
+            margin: 10px 0;
+            color: rgba(177, 109, 26, 0.747);
+        }
+        .placeholder-image {
+            width: 300px;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 8px;
+            color: #999;
+            font-style: italic;
+        }
+        @media (max-width: 700px) {
+            .header, main, .Game-Main {
+                width: 95vw;
+                padding: 20px;
+            }
+            aside {
+                width: 200px;
+                margin-left: -200px;
+            }
+            .Game-Features {
+                flex-direction: column;
+                align-items: center;
+            }
+            .Game-Features > .Game-Feature {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        #Play{
+            color: #4d3b038a;
+            background-color: #fff;
+            padding: 10px;
+            width: 15vmin;
+            text-align: center;
+            margin: 2vmin;
+            border: none;
+            border-radius: 10px;
+            transition: 1s;
+        }
+        #Play:hover{
+            scale: 1.2;
+            letter-spacing: 2px;
+            background-color: #e9ba54;
+            border-radius: 5px;
+        }
+        select{
+            background-color: rgb(139, 91, 33);
+            border: 2px solid white;
+            border-radius: 10px;
+            color: white;
+            height: 30px;
+            font-size: 1.099em;
+        }
+        .Select{
+            text-align: right; 
+        }
+        .option{
+            background-color: rgb(139, 91, 33);
+            color: rgb(255, 255, 255);
+            border:none;
+        }
+    </style>
+</head>
+<body>
+    <aside id="AsideBar">
+        <ul>
+            <li><a href="https://forms.gle/kdz9W1t7CtHZHzqy6">Feedback Form</a></li>
+        </ul>
+        <div class="sources-list">
+            <b>Sources:</b>
+            <label>Perplexity Ai</label>
+            <label>Co-Pilot Ai</label>
+            <label>W3 Schools</label>
+            <label>Canva</label>
+            <label>Paint</label>
+            <label>PowerPoint</label>
+        </div>
+    </aside>
+    <button onclick="toggleAsideBar()" id="AsideBarBTN">&#9776;</button>
+    <div class="Select">
+        <select id="SelectLanguage">
+            <option value="Arabic">العربية</option>
+            <option value="English">الإنجليزية</option>
+        </select>
+    </div>
+    <div class="header">
+        <h1>لعبة ألغاز الأهرامات</h1>
+        <h4>العب لعبة عن بلدك</h4>
+    </div>
+    
+    <main>
+        <h4>لعبة الأسئلة</h4>
+        <p>
+           اختر الإجابة الصحيحة<br>
+            بعد ذلك، سيتم ترجمة الرمز إلى اللغة الإنجليزية<br>
+            ثم عليك كتابة<br>
+            معنى الرمز باللغة الإنجليزية<br>
+            للفوز   
+        </p>
+    </main>
+    <div class="Main">
+        <div class="Game-Main">
+            <div class="Title">
+                <h3>:المميزات</h3>
+            </div>
+            <div class="Game-Features">
+                <div class="Game-Feature">١٠ أسئلة</div>
+                <div class="Game-Feature">تعلم عن مصر</div>
+                <div class="Game-Feature">تعلم عن الرموز الهيروغليفية</div>
+                <div class="Game-Feature">السن مناسب</div>
+                <div class="Game-Feature">الأسئلة سهلة</div>
+                <div class="Game-Feature">اللعبة مجانية</div>
+                <div class="Game-Feature">بالعربية والإنجليزية</div>
+            </div>
+        </div>
+        <div class="Game-Main">
+            <div class="Title">
+                <h3>:مميزات للأطفال</h3>
+            </div>
+            <div class="Game-Features">
+                <div class="Game-Feature">السن مناسب</div>
+                <div class="Game-Feature">تعلم عن بلدك</div>
+                <div class="Game-Feature">بالعربية والإنجليزية</div>
+            </div>
+        </div>
+        <div class="Game-Main">
+            <div class="Title">
+                <h3>:الصور</h3>
+            </div>
+            <div class="image-container">
+                <img src="PyramidsMain.png">
+                <h2>صورة موسى</h2>
+            </div>
+            <div class="image-container">
+                <img src="PyramidsWin.png">
+                <h2>صورة الفوز</h2>
+            </div>
+            <div class="image-container">
+                <img src="PyramidsLose.png">
+                <h2>صورة الخسارة</h2>
+            </div>
+            <div class="image-container">
+                <img src="silhouetteMain.png">
+                <h2>الصورة الظلية</h2>
+            </div>
+        </div> 
+        <a href="Game.Html"><button id="Play">ألعب</button></a>
+    </div>
+    <script>
+        const intervalId = setInterval(() => {
+        const selectElement = document.getElementById("SelectLanguage");
+        const selectedValue = selectElement.value;
+        const selectedText = selectElement.options[selectElement.selectedIndex].text;
+        if (selectedText === 'الإنجليزية') {
+            location.href = 'Home.Html';
+        }
+        }, 0.1);
+        const AsideBar = document.getElementById('AsideBar');     
+        function toggleAsideBar() {
+            AsideBar.classList.toggle('open');
+            const button = document.getElementById('AsideBarBTN');
+            if (AsideBar.classList.contains('open')) {
+                button.innerHTML = '&#10005;';
+                button.style.left = '210px';
+            } else {
+                button.innerHTML = '&#9776;';
+                button.style.left = '10px';
+            }
+        }
+        document.addEventListener('click', function(event) {
+            const isClickInsideAside = AsideBar.contains(event.target);
+            const isClickOnButton = event.target.closest('button') === document.getElementById('AsideBarBTN');
+            
+            if (!isClickInsideAside && !isClickOnButton && AsideBar.classList.contains('open')) {
+                toggleAsideBar();
+            }
+        });
+    </script>
+</body>
+</html>

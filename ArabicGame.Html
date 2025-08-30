@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pyramids Puzzle Game</title>
+<link rel="stylesheet" href="Game.Css">
+</head>
+<body>
+    <div id="AsideBar">
+        <aside id="Aside">
+            <span style="cursor: pointer;"><a href="https://forms.gle/kdz9W1t7CtHZHzqy6">Feedback Form</a></span><br>
+            <span>
+                <b>Sources:</b><br>
+                <label>Perplexity Ai</label>
+                <label>Co-Pilot Ai</label>
+                <label>W3 Schools</label>
+                <label>Canva</label>
+                <label>Paint</label>
+                <label>PowerPoint</label>
+            </span>
+        </aside>
+    </div>
+    <button onclick="AsideBarOpenClose()">&#9776;</button><br>
+    <div class="Select">
+        <select id="SelectLanguage">
+            <option value="العربية">العربية</option>
+            <option value="الإنجليزية">الإنجليزية</option>
+        </select>
+    </div>
+    <div class="Main">
+        <div class="Images">
+            <img src="PyramidsMain.png">
+        </div>
+        <div class="Symbol">
+            <label id="HieroglyphicSymbol">𓆑 𓇋 𓐍 𓂋 𓊃 𓎛 𓇋 𓂋 𓅱 𓊃</label><br>
+            <label id="Word"></label>
+        </div>
+        <div id="Question"></div>
+        <div class="Answers">
+            <button id="AnswerOne" aria-label="Answer one"></button>
+            <button id="AnswerTwo" aria-label="Answer two"></button>
+            <button id="AnswerThree" aria-label="Answer three"></button>
+            <button id="AnswerFour" aria-label="Answer four"></button>
+        </div>
+    </div>
+    <script src="ArabicGame.js">
+    </script>
+</body>
+</html>

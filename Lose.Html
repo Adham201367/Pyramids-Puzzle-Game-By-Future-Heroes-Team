@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyramids Puzzle Game</title>
+    <link rel="stylesheet" href="Game.Css">
+    <style>
+        body{
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            display: flex;
+            flex-direction: column;
+        }
+        #Button {
+            color: white;
+            width: 13vmin;
+            min-height: 4vmin;
+            max-height: 10vmin;
+            border: 2px solid white;
+            border-radius: 10px;
+            margin-top: 2px;
+            font-size: 1em;
+            font-weight: 500;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.12);
+            transition: all 0.15s;
+            cursor: pointer;
+            padding: 10px;
+            text-decoration: none;
+        }
+        #Button:hover{            
+            transform: scale(1.099);
+            transition: 0.15s;
+        }
+        img {
+            height: 45vmin;
+            border-radius: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            margin: 10vmin;
+        }
+        label{
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <label>You Lose</label>
+    <img src="PyramidsLose.png">
+    <a href="Game.Html" id="Button">Try Again</a>
+</body>
+</html>

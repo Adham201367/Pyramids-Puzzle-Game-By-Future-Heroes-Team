@@ -1,0 +1,117 @@
+    body {
+        background: rgb(174,123,61);
+        color: #fff;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+    }
+    .Main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 30px;
+        gap: 30px;
+    }
+    img {
+        height: 40vmin;
+        width: 20vmin;
+        border-radius: 20px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    #AsideBar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        margin-left: -260px;
+        width: 250px;
+        height: 100vh;
+        background-color: rgb(139,91,33);
+        color: #fff;
+        border-radius: 10px 0 0 10px;
+        box-shadow: 2px 0 12px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+        z-index: 20;
+        transition: margin-left 1.29s;
+    }
+    #AsideBar aside label { display: block; }
+    body > button {
+        background-color: rgb(139, 91, 33);
+        border: 2px solid white;
+        border-radius: 10px;
+        color: white;
+        height: 40px;
+        width: 40px;
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        font-size: 1.5em;
+        z-index: 50;
+        text-align: center;
+    }
+    #HieroglyphicSymbol {
+        font-size: 1.3rem;
+        letter-spacing: 5px;
+    }
+    #Word {
+        font-size: 1.1rem;
+        letter-spacing: 9px;
+    }
+    #Question, h3 {
+        border: 2px solid white;
+        border-radius: 10px;
+        padding: 2px;
+        width: 80vmin;
+        background: rgba(139,91,33,0.24);
+        font-size: 1.25em;
+        font-weight: 500;
+        text-align: center;
+        min-height: 10vmin;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .Answers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+    }
+    .Answers > button {
+        background-color: rgb(139, 91, 33);
+        color: white;
+        min-width: 13vmin;
+        min-height: 8vmin;
+        border: 2px solid white;
+        border-radius: 10px;
+        margin-top: 0.5px;
+        font-size: 1em;
+        font-weight: 500;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.12);
+        transition: all 0.15s;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+    button:hover, .Answers > button:hover {
+        background-color: rgb(100, 65, 23);
+        transform: scale(1.099);
+        transition: 0.15s;
+    }
+    select{
+        background-color: rgb(139, 91, 33);
+        border: 2px solid white;
+        border-radius: 10px;
+        color: white;
+        height: 30px;
+        font-size: 1.099em;
+    }
+    .Select{ text-align: right; }
+    .option{
+        background-color: rgb(139, 91, 33);
+        color: rgb(255, 255, 255);
+        border:none;
+    }
